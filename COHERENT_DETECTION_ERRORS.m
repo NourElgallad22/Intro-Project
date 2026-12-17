@@ -159,7 +159,7 @@ x_phase = real(ifft(ifftshift(D_phase_filt)));
 
 % Calculate amplitude factor
 amplitude_factor = cos(phase_error);
-fprintf('Phase Error = 20 degrees, Amplitude Factor = %.4f\\n',amplitude_factor);
+fprintf('Phase Error = 20 degrees, Amplitude Factor = %.4f\n',amplitude_factor);
 
 % Plot results
 figure

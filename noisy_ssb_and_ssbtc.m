@@ -31,7 +31,10 @@ saveas(gcf, 'ssb_sc_spectrum.png');
 snr_list = [0 10 30];
  
 for k = 1:3
-    r = awgn(ssb, snr_list(k), 'measured');   % noisy received signal
+    sig_power = mean(abs(ssb).^2);                  % Measure signal power
+    noise_power = sig_power / (10^(snr_list(k)/10)); % Compute target noise power
+    noise = sqrt(noise_power) * randn(size(ssb));    % Generate white Gaussian noise
+    r = ssb + noise;                                 % Add noise to signal
  
     v = r .* cos(2*pi*Fc*t);                  % multiply by local carrier (no phase/freq error)
     V = fftshift(fft(v));
