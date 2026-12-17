@@ -101,6 +101,10 @@ end
 Fc_tx = 100.1e3;
 Fc_rx = 100e3;
 
+% Calculate frequency error
+frequency_error = Fc_tx - Fc_rx;
+fprintf('Frequency Error = %.2f Hz\\n',frequency_error);
+
 % Generate signal with frequency error
 s_error = m .* cos(2*pi*Fc_tx*t);
 
@@ -152,6 +156,10 @@ D_phase_shift = fftshift(fft(demod_phase));
 D_phase_filt = D_phase_shift .* H;
 
 x_phase = real(ifft(ifftshift(D_phase_filt)));
+
+% Calculate amplitude factor
+amplitude_factor = cos(phase_error);
+fprintf('Phase Error = 20 degrees, Amplitude Factor = %.4f\\n',amplitude_factor);
 
 % Plot results
 figure
